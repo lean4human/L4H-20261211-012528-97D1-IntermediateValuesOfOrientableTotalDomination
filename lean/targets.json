@@ -24,6 +24,30 @@
           "value": "这一猜想询问，对任意含环连通图，其有效定向所能取得的全支配数是否覆盖从最小值到最大值之间的每个整数。"
         }
       },
+      "review": {
+        "boundary_cases": "Disconnected graphs and trees are outside the hypotheses. The endpoints are included, and if they are equal the resulting interval has one value.",
+        "correspondence": {
+          "conclusion": "There exists a valid orientation of the same graph whose total domination number equals the chosen integer. The orientation is chosen after the integer is fixed.",
+          "correspondence": "An arc relation assigning exactly one direction to every edge encodes the source orienting mapping. The natural extrema and their integer casts preserve the minimum, maximum, and exact equality required by the conjecture.",
+          "definitions": "Section 1.1 on pages 3 and 4 defines the edge orientation, the incoming-neighbor condition, total dominating sets, and the minimum and maximum over valid orientations. The local Lean definitions represent these operations.",
+          "hypotheses": "The graph is finite, simple, connected and cyclic. The integer is bounded below by the minimum and above by the maximum over valid orientations. Both comparisons are inclusive.",
+          "reviewer": "site-review-XWeBhCpumqAoBVfEDZ8XqxVuZM7A0fy-41yY4a00R90",
+          "scope": "The correspondence covers the general conjecture on page 9. The authors attribute it there to the authors of reference 10 on page 22. The archival source for the precise statement in this review is the 2023 restatement.",
+          "source_statement": "Conjecture 3.1 in Section 3 on page 9 of arXiv 2311.16307v1 asserts that each integer between the lower and upper orientable total domination numbers is realized by an orientation of each graph in the source class."
+        },
+        "dependencies": "Pages 3 and 4 supply the definitions and the existence of valid orientations. Page 9 supplies the statement. Mathlib provides graph, set cardinality and natural-order primitives.",
+        "domains": "The graph ranges over finite vertex types with symmetric loopless adjacency. The integer ranges over the closed interval, and total dominating sets range over all vertex subsets.",
+        "evidence": {
+          "audit_sha256": "3aacfd10a7f9df48fc1a7974952ac16fd2eae24e8cd2456ba5bad879e6c03f67",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a61f6247f666e5285c79d0bb8581d9d308c4506fae3a94d877c6e6407276551"
+        },
+        "nonvacuity": "Page 4 records existence of valid orientations in the stated graph class. The whole vertex set gives a total dominating set for any valid orientation, so each minimum exists and the set of realized values is nonempty and bounded.",
+        "preparer": "site-publication-fad4c9e56365659ead15f305fa24925af8e059dd",
+        "reviewer": "site-review-XWeBhCpumqAoBVfEDZ8XqxVuZM7A0fy-41yY4a00R90",
+        "source_sha256": "ae0c28eb3957de72b7f83bce6e099cf3cdfa8191497d1cd63fc99c892b2f44ae",
+        "target_digest": "53f47e557e48ed517518284dfe4e8e701013f531891096ecd464657220a1d5e0"
+      },
       "source": {
         "authors": [
           "L. Holley",
@@ -36,7 +60,7 @@
         "revision": "fad4c9e56365659ead15f305fa24925af8e059dd",
         "sha256": "ae0c28eb3957de72b7f83bce6e099cf3cdfa8191497d1cd63fc99c892b2f44ae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "53f47e557e48ed517518284dfe4e8e701013f531891096ecd464657220a1d5e0"
     }
   }
