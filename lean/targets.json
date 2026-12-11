@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-012528-97D1-IntermediateValuesOfOrientableTotalDomination",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite connected simple graph containing a cycle. For every integer $c$ satisfying $\\operatorname{dom}_t(G)\\le c\\le\\operatorname{DOM}_t(G)$, there exists a valid orientation $f$ of $G$ such that $\\gamma_t(G^f)=c$.",
+          "title": "Intermediate values of orientable total domination",
+          "value": "This asks whether the set of total domination numbers attained by valid orientations of each connected graph containing a cycle consists of every integer from its minimum to its maximum."
+        },
+        "zh": {
+          "statement": "设 $G$ 为含环的有限连通简单图。对每个满足 $\\operatorname{dom}_t(G)\\le c\\le\\operatorname{DOM}_t(G)$ 的整数 $c$，都存在 $G$ 的一个有效定向 $f$，使得 $\\gamma_t(G^f)=c$。",
+          "title": "可定向全支配数的中间值",
+          "value": "这一猜想询问，对任意含环连通图，其有效定向所能取得的全支配数是否覆盖从最小值到最大值之间的每个整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "L. Holley",
+          "Y. L. Lai",
+          "B. Q. Yue"
+        ],
+        "locator": "Conjecture 3.1 in Section 3 on page 9 of Anderson, Dravec, Johnston and Kuenzel, Orientable total domination in graphs, arXiv 2311.16307v1. Definitions are in Section 1.1 on pages 3 and 4.",
+        "path": "README.md",
+        "prior_credit": "The conjecture is credited to L. Holley, Y. L. Lai and B. Q. Yue, Orientable step domination in graphs, reference 10 on page 22. Section 3 reports their result for complete graphs. Anderson, Dravec, Johnston and Kuenzel prove the complete bipartite case in Theorem 3.6 on page 11.",
+        "revision": "fad4c9e56365659ead15f305fa24925af8e059dd",
+        "sha256": "ae0c28eb3957de72b7f83bce6e099cf3cdfa8191497d1cd63fc99c892b2f44ae"
+      },
+      "state": "preparing",
+      "target_digest": "53f47e557e48ed517518284dfe4e8e701013f531891096ecd464657220a1d5e0"
+    }
+  }
 }
