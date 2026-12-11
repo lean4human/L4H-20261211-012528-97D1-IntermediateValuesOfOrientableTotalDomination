@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite connected simple graph containing a cycle.",
+      "id": "graph-domain",
+      "lean_fragment": "  ∀ (V : Type) [Finite V] (G : SimpleGraph V),\n    G.Connected → ¬ G.IsAcyclic →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An orientation $f$ assigns one of the two possible directions to every edge of $G$, producing the digraph $G^f$.",
+      "id": "orient-each-edge",
+      "lean_fragment": "      let validOrientation : (V → V → Prop) → Prop := fun arc =>\n        (∀ u v : V, arc u v → G.Adj u v) ∧\n        (∀ u v : V, G.Adj u v → (arc u v ∨ arc v u)) ∧\n        (∀ u v : V, arc u v → ¬ arc v u) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The orientation is valid if every vertex has at least one in-neighbor.",
+      "id": "positive-indegree",
+      "lean_fragment": "(∀ v : V, ∃ u : V, arc u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S\\subseteq V(G)$ is a total dominating set of $G^f$ if every vertex of $G^f$, including each vertex in $S$, has an in-neighbor in $S$. The number $\\gamma_t(G^f)$ is the minimum cardinality of such a set.",
+      "id": "total-domination-minimum",
+      "lean_fragment": "      let totalDomination : (V → V → Prop) → ℕ := fun arc =>\n        sInf {k : ℕ | ∃ S : Set V, (∀ v : V, ∃ u ∈ S, arc u v) ∧ S.ncard = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lower orientable total domination number $\\operatorname{dom}_t(G)$ and the upper orientable total domination number $\\operatorname{DOM}_t(G)$ are respectively the minimum and maximum of $\\gamma_t(G^f)$ over the valid orientations of $G$.",
+      "id": "extrema-over-valid-orientations",
+      "lean_fragment": "      let values : Set ℕ :=\n        {k : ℕ | ∃ arc : V → V → Prop, validOrientation arc ∧ totalDomination arc = k}\n      ∀ c : ℤ, (↑(sInf values) : ℤ) ≤ c → c ≤ (↑(sSup values) : ℤ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $c$ satisfying $\\operatorname{dom}_t(G)\\le c\\le\\operatorname{DOM}_t(G)$, there exists a valid orientation $f$ of $G$ such that $\\gamma_t(G^f)=c$.",
+      "id": "closed-integer-range-and-existence",
+      "lean_fragment": "      ∀ c : ℤ, (↑(sInf values) : ℤ) ≤ c → c ≤ (↑(sSup values) : ℤ) →\n        ∃ arc : V → V → Prop, validOrientation arc ∧ (↑(totalDomination arc) : ℤ) = c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fad4c9e56365659ead15f305fa24925af8e059dd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the conjecture for finite connected simple graphs containing a cycle. It defines validity by incoming arcs, total domination by minimum cardinality, and the endpoints by the extrema over all valid orientations of the graph.",
+      "credit": "Anderson, Dravec, Johnston and Kuenzel state the conjecture as Conjecture 3.1 and attribute it to Holley, Lai and Yue and their 1996 paper Orientable step domination in graphs. They report the complete graph case and prove the complete bipartite case in Theorem 3.6.",
+      "motivation": "For a fixed graph, different valid edge orientations can yield different total domination numbers. The conjecture asks whether every integer between the smallest and largest attainable values is itself attainable.",
+      "statement": "Let $G$ be a finite connected simple graph containing a cycle. For every integer $c$ satisfying $\\operatorname{dom}_t(G)\\le c\\le\\operatorname{DOM}_t(G)$, there exists a valid orientation $f$ of $G$ such that $\\gamma_t(G^f)=c$.",
+      "title": "Intermediate values of orientable total domination"
+    },
+    "zh": {
+      "contribution": "此 Lean 目标表述含环有限连通简单图上的一般猜想。它用入邻点定义有效性，用全支配集的最小基数定义全支配数，再在同一图的所有有效定向上取两个端点。",
+      "credit": "Anderson、Dravec、Johnston 与 Kuenzel 将该问题转述为猜想 3.1，并归功于 Holley、Lai 与 Yue 于 1996 年发表的《Orientable step domination in graphs》。他们引述了完全图情形，并在定理 3.6 证明了完全二部图情形。",
+      "motivation": "同一张图的不同有效定向可以取得不同的全支配数。这一猜想询问，从最小可达值到最大可达值之间的每个整数是否都能取到。",
+      "statement": "设 $G$ 为含环的有限连通简单图。对每个满足 $\\operatorname{dom}_t(G)\\le c\\le\\operatorname{DOM}_t(G)$ 的整数 $c$，都存在 $G$ 的一个有效定向 $f$，使得 $\\gamma_t(G^f)=c$。",
+      "title": "可定向全支配数的中间值"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-012528-97D1-IntermediateValuesOfOrientableTotalDomination",
+  "review_scope": {
+    "boundary_cases": "Disconnected graphs and trees are outside the hypotheses. The endpoints are included, and if they are equal the resulting interval has one value.",
+    "correspondence": {
+      "conclusion": "There exists a valid orientation of the same graph whose total domination number equals the chosen integer. The orientation is chosen after the integer is fixed.",
+      "correspondence": "An arc relation assigning exactly one direction to every edge encodes the source orienting mapping. The natural extrema and their integer casts preserve the minimum, maximum, and exact equality required by the conjecture.",
+      "definitions": "Section 1.1 on pages 3 and 4 defines the edge orientation, the incoming-neighbor condition, total dominating sets, and the minimum and maximum over valid orientations. The local Lean definitions represent these operations.",
+      "hypotheses": "The graph is finite, simple, connected and cyclic. The integer is bounded below by the minimum and above by the maximum over valid orientations. Both comparisons are inclusive.",
+      "reviewer": "site-review-XWeBhCpumqAoBVfEDZ8XqxVuZM7A0fy-41yY4a00R90",
+      "scope": "The correspondence covers the general conjecture on page 9. The authors attribute it there to the authors of reference 10 on page 22. The archival source for the precise statement in this review is the 2023 restatement.",
+      "source_statement": "Conjecture 3.1 in Section 3 on page 9 of arXiv 2311.16307v1 asserts that each integer between the lower and upper orientable total domination numbers is realized by an orientation of each graph in the source class."
+    },
+    "dependencies": "Pages 3 and 4 supply the definitions and the existence of valid orientations. Page 9 supplies the statement. Mathlib provides graph, set cardinality and natural-order primitives.",
+    "domains": "The graph ranges over finite vertex types with symmetric loopless adjacency. The integer ranges over the closed interval, and total dominating sets range over all vertex subsets.",
+    "nonvacuity": "Page 4 records existence of valid orientations in the stated graph class. The whole vertex set gives a total dominating set for any valid orientation, so each minimum exists and the set of realized values is nonempty and bounded.",
+    "preparer": "site-publication-fad4c9e56365659ead15f305fa24925af8e059dd",
+    "reviewer": "site-review-XWeBhCpumqAoBVfEDZ8XqxVuZM7A0fy-41yY4a00R90",
+    "source_sha256": "ae0c28eb3957de72b7f83bce6e099cf3cdfa8191497d1cd63fc99c892b2f44ae",
+    "target_digest": "53f47e557e48ed517518284dfe4e8e701013f531891096ecd464657220a1d5e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "L. Holley",
+      "Y. L. Lai",
+      "B. Q. Yue"
+    ],
+    "locator": "Conjecture 3.1 in Section 3 on page 9 of Anderson, Dravec, Johnston and Kuenzel, Orientable total domination in graphs, arXiv 2311.16307v1. Definitions are in Section 1.1 on pages 3 and 4.",
+    "path": "README.md",
+    "prior_credit": "The conjecture is credited to L. Holley, Y. L. Lai and B. Q. Yue, Orientable step domination in graphs, reference 10 on page 22. Section 3 reports their result for complete graphs. Anderson, Dravec, Johnston and Kuenzel prove the complete bipartite case in Theorem 3.6 on page 11.",
+    "revision": "fad4c9e56365659ead15f305fa24925af8e059dd",
+    "sha256": "ae0c28eb3957de72b7f83bce6e099cf3cdfa8191497d1cd63fc99c892b2f44ae"
+  },
+  "source_digest": "ae0c28eb3957de72b7f83bce6e099cf3cdfa8191497d1cd63fc99c892b2f44ae",
+  "sources": {
+    "README.md": {
+      "sha256": "ae0c28eb3957de72b7f83bce6e099cf3cdfa8191497d1cd63fc99c892b2f44ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Finite V] (G : SimpleGraph V),\n    G.Connected → ¬ G.IsAcyclic →\n      let validOrientation : (V → V → Prop) → Prop := fun arc =>\n        (∀ u v : V, arc u v → G.Adj u v) ∧\n        (∀ u v : V, G.Adj u v → (arc u v ∨ arc v u)) ∧\n        (∀ u v : V, arc u v → ¬ arc v u) ∧\n        (∀ v : V, ∃ u : V, arc u v)\n      let totalDomination : (V → V → Prop) → ℕ := fun arc =>\n        sInf {k : ℕ | ∃ S : Set V, (∀ v : V, ∃ u ∈ S, arc u v) ∧ S.ncard = k}\n      let values : Set ℕ :=\n        {k : ℕ | ∃ arc : V → V → Prop, validOrientation arc ∧ totalDomination arc = k}\n      ∀ c : ℤ, (↑(sInf values) : ℤ) ≤ c → c ≤ (↑(sSup values) : ℤ) →\n        ∃ arc : V → V → Prop, validOrientation arc ∧ (↑(totalDomination arc) : ℤ) = c\n",
+    "state": "preparing",
+    "target_digest": "53f47e557e48ed517518284dfe4e8e701013f531891096ecd464657220a1d5e0"
+  },
+  "target_id": "proposition"
+}

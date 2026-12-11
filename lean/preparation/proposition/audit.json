@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Trees, graphs on too few vertices to contain a simple cycle, and disconnected graphs lie outside the scope of the statement.",
+      "clause": "graph-domain",
+      "conclusion": "These binders and implications restrict the ensuing orientation claim to the stated class of graphs.",
+      "definitions": "SimpleGraph supplies symmetric loopless adjacency, and the negation of IsAcyclic expresses the presence of a cycle.",
+      "dependencies": "Mathlib supplies the graph concepts. Page 4 specifies the graph class and the role of connectedness.",
+      "hypotheses": "The finite graph must be connected and contain a cycle, as in the graph class defined in Section 1.1 of the cited v1 paper.",
+      "nonvacuity": "A triangle is an eligible finite connected simple graph, so the graph hypotheses admit examples.",
+      "quantifiers": "The graph ranges universally over all simple graphs on a finite vertex type. The connectedness and cycle hypotheses apply to each graph.",
+      "scope_and_credit": "This is the graph domain of Conjecture 3.1 on page 9 and includes graphs beyond the particular families treated there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonedges and loops carry no arcs, and an edge whose endpoints are distinct cannot carry both directions.",
+      "clause": "orient-each-edge",
+      "conclusion": "Choosing one ordered pair over each edge produces exactly the oriented digraph defined in the paper and the manuscript.",
+      "definitions": "All arcs lie above edges, every edge has a direction, and opposite arcs on the same edge are mutually exclusive.",
+      "dependencies": "The correspondence uses symmetry and irreflexivity of graph adjacency and the orientation definition on page 3.",
+      "hypotheses": "Simplicity ensures that the two ends of every edge are distinct and that no edge is repeated.",
+      "nonvacuity": "A cyclic orientation of the three edges of a triangle satisfies all three edge conditions.",
+      "quantifiers": "The orientation is a binary relation, and the three edge conditions hold for each ordered pair of vertices.",
+      "scope_and_credit": "The arc relation represents the orienting mapping of Section 1.1, which sends each edge to one of its directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex with no incoming arc invalidates the orientation. Validity imposes no condition on its outdegree.",
+      "clause": "positive-indegree",
+      "conclusion": "The condition expresses validity and ensures that the full vertex set is a total dominating set.",
+      "definitions": "The arc arguments are the predecessor followed by the vertex that receives the arc.",
+      "dependencies": "The edge orientation and positive indegree definitions come from pages 3 and 4 of Section 1.1.",
+      "hypotheses": "The positive indegree condition applies in the values set and on the orientation required by the final existential.",
+      "nonvacuity": "Page 4 records existence of valid orientations in this graph class. A directed triangle supplies an example.",
+      "quantifiers": "For each vertex in the orientation there is some predecessor, chosen separately for that vertex.",
+      "scope_and_credit": "The paper defines the total domination number for valid orientations and thus expresses the same validity restriction in Conjecture 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Selected vertices likewise need a predecessor in the set. The full set is allowed and the empty set cannot dominate an eligible graph.",
+      "clause": "total-domination-minimum",
+      "conclusion": "The natural infimum is the minimum admissible cardinality and gives the total domination number of the orientation.",
+      "definitions": "The predecessor belongs to the set and has an arc to the vertex being dominated. The natural cardinality of the set is used.",
+      "dependencies": "This uses finite set cardinality, natural-order infimum, and the total dominating set definition on page 3.",
+      "hypotheses": "Finiteness ensures every vertex subset has a finite cardinality. Validity provides at least one total dominating set.",
+      "nonvacuity": "Validity supplies a predecessor at every vertex, so the full vertex set witnesses a candidate cardinality.",
+      "quantifiers": "Candidate sizes range over vertex subsets. Every vertex must have a predecessor belonging to the chosen subset.",
+      "scope_and_credit": "The universal vertex condition preserves the requirement on selected vertices in the source definition of total domination.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the two bounds coincide, the allowed integer range has just that common value.",
+      "clause": "extrema-over-valid-orientations",
+      "conclusion": "A nonempty bounded subset of the natural numbers has attained least and greatest elements, giving the two source endpoints.",
+      "definitions": "The infimum is the lower orientable total domination number, and the supremum is the upper orientable total domination number.",
+      "dependencies": "Existence of valid orientations and the finite cardinality bound suffice to justify both endpoints before considering the conjecture.",
+      "hypotheses": "The set is restricted to valid orientations and every value is bounded by the finite number of vertices.",
+      "nonvacuity": "A valid orientation exists by the result recalled on page 4, and the full vertex set bounds each attained number.",
+      "quantifiers": "The values set contains each number for which there exists a valid orientation of the fixed graph attaining that number.",
+      "scope_and_credit": "The minima and maxima on page 4 range over valid orientations of the same graph, as required in Conjecture 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included. Integers outside the interval, including negative integers, impose no existence obligation.",
+      "clause": "closed-integer-range-and-existence",
+      "conclusion": "The orientation has total domination number equal to the chosen integer. The choice of orientation may depend on that integer.",
+      "definitions": "Casting the natural endpoints and domination number to integers preserves the relevant order and value.",
+      "dependencies": "The source uses the definitions in Section 1.1 and the two inclusive inequalities in the page 9 statement.",
+      "hypotheses": "The lower endpoint is at most the chosen integer, and the chosen integer is at most the upper endpoint. Both comparisons are inclusive.",
+      "nonvacuity": "The interval contains its attained endpoints. A triangle gives a concrete eligible graph whose interval is a singleton.",
+      "quantifiers": "For each allowed graph and every integer within the two bounds there exists a valid orientation realizing that integer.",
+      "scope_and_credit": "The general conjecture is stated by Anderson and colleagues and attributed there to Holley, Lai and Yue. Theorem 3.6 treats complete bipartite graphs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a61f6247f666e5285c79d0bb8581d9d308c4506fae3a94d877c6e6407276551",
+  "repository": "lean4human/L4H-20261211-012528-97D1-IntermediateValuesOfOrientableTotalDomination",
+  "reviewer_operation": "site-review-XWeBhCpumqAoBVfEDZ8XqxVuZM7A0fy-41yY4a00R90",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the complete arXiv v1 Conjecture 3.1. Its graph hypotheses match the class defined on page 4. The exact-one direction rule, positive indegree, all-vertex total domination, cardinality minimum, and valid-orientation extrema follow the definitions on pages 3 and 4. The final quantifiers on page 9 range over each graph and each integer in the closed interval, with a separately chosen valid orientation realizing equality. All six obligations have continuous anchors in both frozen files. The 2023 paper attributes the question to the 1996 work of Holley, Lai and Yue. The available exact wording comes from the 2023 restatement. The complete graph case reported on page 9 and the complete bipartite result on page 11 have restricted graph domains.",
+  "source_digest": "ae0c28eb3957de72b7f83bce6e099cf3cdfa8191497d1cd63fc99c892b2f44ae",
+  "target_id": "proposition"
+}
